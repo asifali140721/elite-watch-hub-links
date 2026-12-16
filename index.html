@@ -79,7 +79,7 @@
     flex:0 0 auto;
     padding:2px 2px 10px;
   }
-  a.notif {
+  .notif {
     position:relative;
     text-decoration:none; color:#fff;
     background:linear-gradient(135deg, rgba(255,255,255,.22), rgba(255,255,255,.08) 55%, rgba(255,255,255,.13));
@@ -94,11 +94,11 @@
       0 10px 28px rgba(0,0,0,.28);
     transition:transform .12s cubic-bezier(.34,1.56,.64,1), filter .12s ease;
   }
-  a.notif::before {
+  .notif::before {
     content:""; position:absolute; inset:0; border-radius:inherit; pointer-events:none;
     background:linear-gradient(115deg, rgba(255,255,255,.28) 0%, rgba(255,255,255,0) 42%);
   }
-  a.notif:active { transform:scale(.96); filter:brightness(1.25) saturate(1.2); }
+  .notif:active { transform:scale(.96); filter:brightness(1.25) saturate(1.2); }
   .icon {
     position:relative; overflow:hidden;
     flex:0 0 40px; width:40px; height:40px; border-radius:11px;
@@ -124,7 +124,7 @@
   .g-mail{background:linear-gradient(160deg,#60a5fa,#1d4ed8)} .g-insta{background:linear-gradient(160deg,#feda75,#fa7e1e 35%,#d62976 65%,#962fbf)}
 
   /* ===== Bio header card — alag design, link cards se mukhtalif ===== */
-  a.bio-card { flex-direction:column; align-items:center; text-align:center; padding:18px 16px 15px; }
+  .bio-card { flex-direction:column; align-items:center; text-align:center; padding:18px 16px 15px; }
   .avatar {
     width:64px; height:64px; border-radius:50%; flex:0 0 64px;
     background:linear-gradient(150deg,#feda75,#fa7e1e 35%,#d62976 65%,#962fbf);
@@ -154,27 +154,27 @@
   .phone > .island { position:absolute; z-index:5; }
   .time { transform:translate(calc(var(--px,0)*6px), calc(var(--py,0)*4px)); transition:transform .25s ease-out; }
 
-  .notifs a.notif { flex:0 0 auto; animation:rise .75s cubic-bezier(.22,1.35,.36,1) backwards; touch-action:pan-y; overflow:hidden; }
-  .notifs a.notif:nth-child(2){animation-delay:.12s} .notifs a.notif:nth-child(3){animation-delay:.19s}
-  .notifs a.notif:nth-child(4){animation-delay:.26s} .notifs a.notif:nth-child(5){animation-delay:.33s}
-  .notifs a.notif:nth-child(6){animation-delay:.40s} .notifs a.notif:nth-child(7){animation-delay:.47s}
-  .notifs a.notif:nth-child(8){animation-delay:.54s} .notifs a.notif:nth-child(9){animation-delay:.61s}
-  .notifs a.notif:nth-child(10){animation-delay:.68s} .notifs a.notif:nth-child(11){animation-delay:.75s}
-  .notifs a.notif:nth-child(12){animation-delay:.82s} .notifs a.notif:nth-child(13){animation-delay:.89s}
-  .notifs a.notif:nth-child(14){animation-delay:.96s} .notifs a.notif:nth-child(15){animation-delay:1.03s}
+  .notifs .notif { flex:0 0 auto; animation:rise .75s cubic-bezier(.22,1.35,.36,1) backwards; touch-action:pan-y; overflow:hidden; }
+  .notifs .notif:nth-child(2){animation-delay:.12s} .notifs .notif:nth-child(3){animation-delay:.19s}
+  .notifs .notif:nth-child(4){animation-delay:.26s} .notifs .notif:nth-child(5){animation-delay:.33s}
+  .notifs .notif:nth-child(6){animation-delay:.40s} .notifs .notif:nth-child(7){animation-delay:.47s}
+  .notifs .notif:nth-child(8){animation-delay:.54s} .notifs .notif:nth-child(9){animation-delay:.61s}
+  .notifs .notif:nth-child(10){animation-delay:.68s} .notifs .notif:nth-child(11){animation-delay:.75s}
+  .notifs .notif:nth-child(12){animation-delay:.82s} .notifs .notif:nth-child(13){animation-delay:.89s}
+  .notifs .notif:nth-child(14){animation-delay:.96s} .notifs .notif:nth-child(15){animation-delay:1.03s}
   @keyframes rise { from { opacity:0; transform:translateY(46px) scale(.94); } to { opacity:1; transform:translateY(0) scale(1); } }
 
-  a.notif::after {
+  .notif::after {
     content:""; position:absolute; top:0; bottom:0; left:0; width:55%; pointer-events:none;
     background:linear-gradient(100deg, transparent, rgba(255,255,255,.20), transparent);
     transform:translateX(-140%) skewX(-12deg);
     animation:sheen 5.5s ease-in-out infinite;
   }
-  .notifs a.notif:nth-child(3n)::after { animation-delay:1.3s; }
-  .notifs a.notif:nth-child(4n)::after { animation-delay:2.6s; }
+  .notifs .notif:nth-child(3n)::after { animation-delay:1.3s; }
+  .notifs .notif:nth-child(4n)::after { animation-delay:2.6s; }
   @keyframes sheen { 0%,55% { transform:translateX(-140%) skewX(-12deg); } 85%,100% { transform:translateX(260%) skewX(-12deg); } }
 
-  a.notif.dragging { transition:none !important; z-index:3; }
+  .notif.dragging { transition:none !important; z-index:3; }
   .homebar { animation:pulse 2.2s ease-in-out infinite; }
   @keyframes pulse { 0%,100% { opacity:.85; transform:scaleX(1); } 50% { opacity:1; transform:scaleX(1.12); } }
 
@@ -194,6 +194,37 @@
   .homebar { width:140px; height:5px; border-radius:3px; background:rgba(255,255,255,.85); margin:16px auto 3px; box-shadow:0 1px 6px rgba(255,255,255,.35), 0 2px 8px rgba(0,0,0,.25); backdrop-filter:blur(6px); }
   .foot { text-align:center; font-size:11px; opacity:.65; margin-top:5px; }
   .foot a { color:#fff; }
+
+  /* ===== Editable mode ===== */
+  #cards{display:flex;flex-direction:column;gap:9px}
+  .edit-toggle{position:absolute;top:44px;left:14px;z-index:20;width:40px;height:40px;border-radius:50%;border:1px solid rgba(255,255,255,.35);background:rgba(255,255,255,.16);backdrop-filter:blur(14px);color:#fff;font-size:17px;cursor:pointer}
+  .edit-toggle.on{background:#ffe08a;color:#14100a}
+  .editbar{display:none;gap:8px;flex-wrap:wrap;justify-content:center;padding:12px 4px 2px}
+  body.editing .editbar{display:flex}
+  .editbar button{padding:9px 15px;border-radius:999px;border:1px solid rgba(255,255,255,.4);background:rgba(255,255,255,.18);color:#fff;font-weight:700;font-size:13.5px;cursor:pointer;backdrop-filter:blur(12px)}
+  .editbar button.primary{background:#ffe08a;color:#14100a;border-color:#ffe08a}
+  .card-tools{display:none;gap:6px;margin-top:9px}
+  body.editing .card-tools{display:flex}
+  .card-tools button{flex:1;padding:7px 0;border-radius:999px;border:1px solid rgba(255,255,255,.45);background:rgba(0,0,0,.28);color:#fff;font-size:12.5px;font-weight:700;cursor:pointer}
+  .card-tools button.del{color:#ffb4b4}
+  .modal{position:fixed;inset:0;z-index:60;background:rgba(0,0,0,.72);display:none;align-items:flex-end;justify-content:center}
+  .modal.open{display:flex}
+  .sheet{background:#16202f;color:#fff;width:100%;max-width:480px;max-height:92dvh;overflow:auto;border-radius:22px 22px 0 0;padding:20px}
+  .sheet h3{font-size:19px;margin-bottom:6px}
+  .sheet label{display:block;font-size:13px;opacity:.75;margin:13px 0 6px;font-weight:600}
+  .sheet input,.sheet textarea,.sheet select{width:100%;padding:12px 14px;border-radius:12px;border:1px solid rgba(255,255,255,.25);background:rgba(255,255,255,.08);color:#fff;font-size:15px;outline:none;font-family:inherit}
+  .sheet select option{color:#111}
+  .sheet textarea{min-height:58px;resize:vertical}
+  .sheet .row{display:grid;grid-template-columns:80px 1fr;gap:10px}
+  .sheet .actions{display:flex;gap:10px;margin-top:20px}
+  .sheet .actions button{flex:1;padding:14px;border-radius:999px;border:none;font-size:15px;font-weight:800;cursor:pointer}
+  .sheet .save{background:#ffe08a;color:#14100a}
+  .sheet .cancel{background:transparent;border:1px solid rgba(255,255,255,.35)!important;color:#fff}
+  .card-media{margin-top:10px;border-radius:18px;overflow:hidden;border:1px solid rgba(255,255,255,.35)}
+  .card-media img,.card-media video,.card-media iframe{display:block;width:100%;max-height:340px;object-fit:cover;background:#000}
+  .card-media iframe{aspect-ratio:16/9;border:0}
+  div.notif{cursor:pointer}
+  .toast{position:fixed;left:50%;bottom:96px;transform:translateX(-50%);background:#1f2a3f;border:1px solid rgba(255,255,255,.3);color:#fff;padding:11px 18px;border-radius:999px;font-size:14px;z-index:70;display:none;white-space:nowrap}
 </style>
 </head>
 <body>
@@ -201,6 +232,7 @@
   <div class="island"></div>
   <div class="blob b1"></div><div class="blob b2"></div><div class="blob b3"></div>
 
+  <button class="edit-toggle" id="editToggle" title="Edit links">✏️</button>
   <div class="statusbar"><span>📶</span><span>📡</span><span class="battery"></span></div>
 
   <div class="scrollarea">
@@ -219,104 +251,14 @@
       <div class="bio-pills"><span>📩 DM to Order</span><span>✈️ Worldwide Shipping</span></div>
     </a>
 
-    <a class="notif" href="https://instagram.com/elitewatchhubgeneva" target="_blank" rel="noopener">
-      <div class="icon g-insta">📸</div>
-      <div class="body"><div class="t">My Instagram</div>
-      <div class="d">Follow @elitewatchhubgeneva for daily drops 📸</div></div>
-      <div class="ago">now</div>
-    </a>
-
-    <a class="notif" href="mailto:asifali140721@gmail.com">
-      <div class="icon g-mail">✉️</div>
-      <div class="body"><div class="t">My Email</div>
-      <div class="d">Questions about an order? Email us anytime ✉️</div></div>
-      <div class="ago">1m ago</div>
-    </a>
-
-    <a class="notif" href="https://drive.google.com/drive/folders/1JKQzSWC-NH_BrFm5Xt3pO4LY-wbAei_u" target="_blank" rel="noopener">
-      <div class="icon g-pink">👗</div>
-      <div class="body"><div class="t">Shirts and Dresses</div>
-      <div class="d">New season shirts &amp; dresses are live 👗</div></div>
-      <div class="ago">4m ago</div>
-    </a>
-
-    <a class="notif" href="https://drive.google.com/drive/folders/1lPAThtnRyZc3JLrfaMcGaSbUCeFBf3Ke" target="_blank" rel="noopener">
-      <div class="icon g-green">☕</div>
-      <div class="body"><div class="t">Mugs and Tray's</div>
-      <div class="d">Something for your home — mugs &amp; trays ☕</div></div>
-      <div class="ago">8m ago</div>
-    </a>
-
-    <a class="notif" href="https://drive.google.com/drive/folders/1LldbKQeSu6HFeA9gSGDRaCPXmSl-jBAn" target="_blank" rel="noopener">
-      <div class="icon g-amber">🎩</div>
-      <div class="body"><div class="t">Hats</div>
-      <div class="d">Finish the look — hats &amp; caps 🎩</div></div>
-      <div class="ago">13m ago</div>
-    </a>
-
-    <a class="notif" href="https://drive.google.com/drive/folders/1YOtO-o7aXxQE8P96XA_gKjEQRBm3PABv" target="_blank" rel="noopener">
-      <div class="icon g-indigo">🧥</div>
-      <div class="body"><div class="t">Winter Apparel</div>
-      <div class="d">The winter collection just dropped 🧥</div></div>
-      <div class="ago">19m ago</div>
-    </a>
-
-    <a class="notif" href="https://drive.google.com/drive/folders/1hyB-ZG_Ib0KkiilBCacWCA5kwctqpOA_" target="_blank" rel="noopener">
-      <div class="icon g-sky">🕶️</div>
-      <div class="body"><div class="t">Glasses</div>
-      <div class="d">Designer sunglasses &amp; frames are in 🕶️</div></div>
-      <div class="ago">24m ago</div>
-    </a>
-
-    <a class="notif" href="https://drive.google.com/drive/folders/1S_UdyNgoMrUpUKhF_nbdWUfsH-bIdrQ7" target="_blank" rel="noopener">
-      <div class="icon g-orange">👛</div>
-      <div class="body"><div class="t">Wallets</div>
-      <div class="d">Premium wallets — new stock added 👛</div></div>
-      <div class="ago">31m ago</div>
-    </a>
-
-    <a class="notif" href="https://drive.google.com/drive/folders/1-kWeZ5DpUgdWx7yNB6KgLIinr4Fw7z8_" target="_blank" rel="noopener">
-      <div class="icon g-slate">⌚</div>
-      <div class="body"><div class="t">Watches</div>
-      <div class="d">Luxury timepieces, sourced on demand ⌚</div></div>
-      <div class="ago">37m ago</div>
-    </a>
-
-    <a class="notif" href="https://drive.google.com/drive/folders/1oizMpR1k05PFlfWpS5Io7niStLqehXU4" target="_blank" rel="noopener">
-      <div class="icon g-teal">👔</div>
-      <div class="body"><div class="t">Belts</div>
-      <div class="d">Classic premium belts — complete the look</div></div>
-      <div class="ago">43m ago</div>
-    </a>
-
-    <a class="notif" href="https://drive.google.com/drive/folders/1E-uccl_wWSE3J_BNezDp1xlCtfR-Jf7p" target="_blank" rel="noopener">
-      <div class="icon g-blue">💎</div>
-      <div class="body"><div class="t">Jewelry</div>
-      <div class="d">Shine bright — new jewelry pieces added 💎</div></div>
-      <div class="ago">49m ago</div>
-    </a>
-
-    <a class="notif" href="https://drive.google.com/drive/folders/1zR_ojkhXILJJz9YpwDjwxZPIqg04126r" target="_blank" rel="noopener">
-      <div class="icon g-violet">👠</div>
-      <div class="body"><div class="t">Shoes</div>
-      <div class="d">Fresh arrivals in premium shoes just landed 👠</div></div>
-      <div class="ago">56m ago</div>
-    </a>
-
-    <a class="notif" href="https://drive.google.com/drive/folders/1NnWcdSc6J5e95rcOJ3v1-Ns2x_1XjILE" target="_blank" rel="noopener">
-      <div class="icon g-rose">👜</div>
-      <div class="body"><div class="t">Bags</div>
-      <div class="d">The new luxury bags collection is here — tap to browse 👜</div></div>
-      <div class="ago">1h ago</div>
-    </a>
-
-    <a class="notif" href="https://drive.google.com/drive/folders/1YR3xyGnctAQXPdBLL9J8-ykugzLJWJJ8" target="_blank" rel="noopener">
-      <div class="icon g-gold">⭐</div>
-      <div class="body"><div class="t">Customer Reviews</div>
-      <div class="d">See what our customers say about their orders ⭐</div></div>
-      <div class="ago">1h ago</div>
-    </a>
-
+    <div id="cards"></div>
+    <div class="editbar">
+      <button class="primary" id="addBtn">＋ Add Link</button>
+      <button id="exportBtn">Export</button>
+      <button id="importBtn">Import</button>
+      <button id="resetBtn">Reset</button>
+      <input type="file" id="importFile" accept="application/json" hidden>
+    </div>
   </div>
   </div>
 
@@ -329,6 +271,41 @@
   </div>
 
 </div>
+
+
+<div class="modal" id="modal"><div class="sheet">
+  <h3 id="formTitle">Add Link</h3>
+  <div class="row">
+    <div><label>Icon (emoji)</label><input id="fIcon" maxlength="4" placeholder="🔗"></div>
+    <div><label>Title *</label><input id="fTitle" placeholder="Link title"></div>
+  </div>
+  <label>Description</label><textarea id="fDesc" placeholder="Short line under the title"></textarea>
+  <label>Card type</label>
+  <select id="fType">
+    <option value="link">🔗 Link only</option>
+    <option value="photo">🖼️ Photo</option>
+    <option value="video">🎬 Video</option>
+  </select>
+  <label>Link (tap karne par khulega — photo/video card me optional)</label><input id="fLink" inputmode="url" placeholder="https://…">
+  <div id="mediaFields" style="display:none">
+    <label>Photo / Video ka link (image, MP4 ya YouTube link)</label>
+    <input id="fMedia" inputmode="url" placeholder="https://…">
+    <label>Ya phone se upload karo (photo chhoti ho jayegi; video 3MB se chhoti rakho)</label>
+    <input id="fFile" type="file" accept="image/*,video/*">
+    <div id="mediaNote" style="font-size:12.5px;opacity:.75;margin-top:6px"></div>
+  </div>
+  <div class="row">
+    <div><label>Time label</label><input id="fAgo" placeholder="now"></div>
+    <div><label>Icon colour</label><select id="fGrad">
+      <option value="g-gold">Gold</option><option value="g-rose">Rose</option><option value="g-violet">Violet</option>
+      <option value="g-blue">Blue</option><option value="g-teal">Teal</option><option value="g-slate">Slate</option>
+      <option value="g-orange">Orange</option><option value="g-sky">Sky</option><option value="g-indigo">Indigo</option>
+      <option value="g-amber">Amber</option><option value="g-green">Green</option><option value="g-pink">Pink</option>
+    </select></div>
+  </div>
+  <div class="actions"><button class="cancel" id="cancelBtn">Cancel</button><button class="save" id="saveBtn">Save</button></div>
+</div></div>
+<div class="toast" id="toast"></div>
 
 <script>
   function tick(){
@@ -343,8 +320,260 @@
   }
   tick(); setInterval(tick, 1000);
 
+
+  /* ===== Editable link cards (saved in this browser) ===== */
+  const SEED = [
+  {
+    "id": "my-instagram",
+    "icon": "📸",
+    "grad": "g-insta",
+    "title": "My Instagram",
+    "desc": "Follow @elitewatchhubgeneva for daily drops 📸",
+    "ago": "now",
+    "link": "https://instagram.com/elitewatchhubgeneva"
+  },
+  {
+    "id": "my-email",
+    "icon": "✉️",
+    "grad": "g-mail",
+    "title": "My Email",
+    "desc": "Questions about an order? Email us anytime ✉️",
+    "ago": "1m ago",
+    "link": "mailto:asifali140721@gmail.com"
+  },
+  {
+    "id": "shirts-and-dresses",
+    "icon": "👗",
+    "grad": "g-pink",
+    "title": "Shirts and Dresses",
+    "desc": "New season shirts &amp; dresses are live 👗",
+    "ago": "4m ago",
+    "link": "https://drive.google.com/drive/folders/1JKQzSWC-NH_BrFm5Xt3pO4LY-wbAei_u"
+  },
+  {
+    "id": "mugs-and-tray-s",
+    "icon": "☕",
+    "grad": "g-green",
+    "title": "Mugs and Tray's",
+    "desc": "Something for your home — mugs &amp; trays ☕",
+    "ago": "8m ago",
+    "link": "https://drive.google.com/drive/folders/1lPAThtnRyZc3JLrfaMcGaSbUCeFBf3Ke"
+  },
+  {
+    "id": "hats",
+    "icon": "🎩",
+    "grad": "g-amber",
+    "title": "Hats",
+    "desc": "Finish the look — hats &amp; caps 🎩",
+    "ago": "13m ago",
+    "link": "https://drive.google.com/drive/folders/1LldbKQeSu6HFeA9gSGDRaCPXmSl-jBAn"
+  },
+  {
+    "id": "winter-apparel",
+    "icon": "🧥",
+    "grad": "g-indigo",
+    "title": "Winter Apparel",
+    "desc": "The winter collection just dropped 🧥",
+    "ago": "19m ago",
+    "link": "https://drive.google.com/drive/folders/1YOtO-o7aXxQE8P96XA_gKjEQRBm3PABv"
+  },
+  {
+    "id": "glasses",
+    "icon": "🕶️",
+    "grad": "g-sky",
+    "title": "Glasses",
+    "desc": "Designer sunglasses &amp; frames are in 🕶️",
+    "ago": "24m ago",
+    "link": "https://drive.google.com/drive/folders/1hyB-ZG_Ib0KkiilBCacWCA5kwctqpOA_"
+  },
+  {
+    "id": "wallets",
+    "icon": "👛",
+    "grad": "g-orange",
+    "title": "Wallets",
+    "desc": "Premium wallets — new stock added 👛",
+    "ago": "31m ago",
+    "link": "https://drive.google.com/drive/folders/1S_UdyNgoMrUpUKhF_nbdWUfsH-bIdrQ7"
+  },
+  {
+    "id": "watches",
+    "icon": "⌚",
+    "grad": "g-slate",
+    "title": "Watches",
+    "desc": "Luxury timepieces, sourced on demand ⌚",
+    "ago": "37m ago",
+    "link": "https://drive.google.com/drive/folders/1-kWeZ5DpUgdWx7yNB6KgLIinr4Fw7z8_"
+  },
+  {
+    "id": "belts",
+    "icon": "👔",
+    "grad": "g-teal",
+    "title": "Belts",
+    "desc": "Classic premium belts — complete the look",
+    "ago": "43m ago",
+    "link": "https://drive.google.com/drive/folders/1oizMpR1k05PFlfWpS5Io7niStLqehXU4"
+  },
+  {
+    "id": "jewelry",
+    "icon": "💎",
+    "grad": "g-blue",
+    "title": "Jewelry",
+    "desc": "Shine bright — new jewelry pieces added 💎",
+    "ago": "49m ago",
+    "link": "https://drive.google.com/drive/folders/1E-uccl_wWSE3J_BNezDp1xlCtfR-Jf7p"
+  },
+  {
+    "id": "shoes",
+    "icon": "👠",
+    "grad": "g-violet",
+    "title": "Shoes",
+    "desc": "Fresh arrivals in premium shoes just landed 👠",
+    "ago": "56m ago",
+    "link": "https://drive.google.com/drive/folders/1zR_ojkhXILJJz9YpwDjwxZPIqg04126r"
+  },
+  {
+    "id": "bags",
+    "icon": "👜",
+    "grad": "g-rose",
+    "title": "Bags",
+    "desc": "The new luxury bags collection is here — tap to browse 👜",
+    "ago": "1h ago",
+    "link": "https://drive.google.com/drive/folders/1NnWcdSc6J5e95rcOJ3v1-Ns2x_1XjILE"
+  },
+  {
+    "id": "customer-reviews",
+    "icon": "⭐",
+    "grad": "g-gold",
+    "title": "Customer Reviews",
+    "desc": "See what our customers say about their orders ⭐",
+    "ago": "1h ago",
+    "link": "https://drive.google.com/drive/folders/1YR3xyGnctAQXPdBLL9J8-ykugzLJWJJ8"
+  }
+];
+  const KEY = "eliteLinksV1";
+  let links;
+  try { links = JSON.parse(localStorage.getItem(KEY)) || structuredClone(SEED); }
+  catch(e){ links = structuredClone(SEED); }
+  let editingId = null;
+  const $ = id => document.getElementById(id);
+  const esc = v => String(v ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+  const saveLinks = () => { try{ localStorage.setItem(KEY, JSON.stringify(links)); }
+    catch(e){ toast("Storage full hai — bari video ki jagah video link lagao"); } };
+  function toast(msg){ const t=$("toast"); t.textContent=msg; t.style.display="block"; setTimeout(()=>t.style.display="none",2000); }
+
+  function renderCards(){
+    const mediaHtml = p => {
+      if(!p.media) return "";
+      if(p.type==="photo") return `<div class="card-media"><img src="${esc(p.media)}" alt="${esc(p.title)}" loading="lazy"></div>`;
+      if(p.type==="video"){
+        const yt = String(p.media).match(/(?:youtube\.com\/(?:watch\?v=|shorts\/)|youtu\.be\/)([\w-]{6,})/);
+        if(yt) return `<div class="card-media"><iframe src="https://www.youtube.com/embed/${yt[1]}" allowfullscreen loading="lazy"></iframe></div>`;
+        return `<div class="card-media"><video src="${esc(p.media)}" controls playsinline preload="metadata"></video></div>`;
+      }
+      return "";
+    };
+    $("cards").innerHTML = links.map(p => `
+    <div class="notif" data-open="${esc(p.id)}">
+      <div class="icon ${esc(p.grad||"g-gold")}">${esc(p.icon||"🔗")}</div>
+      <div class="body"><div class="t">${esc(p.title)}</div>
+      <div class="d">${esc(p.desc)}</div>
+      ${mediaHtml(p)}
+      <div class="card-tools">
+        <button type="button" data-edit="${esc(p.id)}">✏️ Edit</button>
+        <button type="button" data-up="${esc(p.id)}">↑ Up</button>
+        <button type="button" data-down="${esc(p.id)}">↓ Down</button>
+        <button type="button" class="del" data-del="${esc(p.id)}">Delete</button>
+      </div></div>
+      <div class="ago">${esc(p.ago||"now")}</div>
+    </div>`).join("");
+    document.querySelectorAll("[data-open]").forEach(card=>card.addEventListener("click",e=>{
+      if(document.body.classList.contains("editing")) return;
+      if(e.target.closest("button,video,iframe")) return;
+      const p=links.find(x=>x.id===card.dataset.open);
+      if(p && p.link) window.open(p.link,"_blank","noopener");
+    }));
+    attachDrag();
+    document.querySelectorAll("[data-edit]").forEach(b=>b.onclick=e=>{e.preventDefault();e.stopPropagation();openForm(b.dataset.edit);});
+    document.querySelectorAll("[data-del]").forEach(b=>b.onclick=e=>{e.preventDefault();e.stopPropagation();
+      const p=links.find(x=>x.id===b.dataset.del);
+      if(confirm('Delete "'+p.title+'"?')){ links=links.filter(x=>x.id!==p.id); saveLinks(); renderCards(); toast("Deleted"); }});
+    const move=(id,dir)=>{ const i=links.findIndex(x=>x.id===id), j=i+dir;
+      if(j<0||j>=links.length) return; [links[i],links[j]]=[links[j],links[i]]; saveLinks(); renderCards(); };
+    document.querySelectorAll("[data-up]").forEach(b=>b.onclick=e=>{e.preventDefault();e.stopPropagation();move(b.dataset.up,-1);});
+    document.querySelectorAll("[data-down]").forEach(b=>b.onclick=e=>{e.preventDefault();e.stopPropagation();move(b.dataset.down,1);});
+  }
+  let pendingMedia = "";
+  function toggleMediaFields(){ $("mediaFields").style.display = $("fType").value==="link" ? "none" : "block"; }
+  document.addEventListener("DOMContentLoaded",()=>{});
+  setTimeout(()=>{ $("fType").addEventListener("change",toggleMediaFields);
+    $("fFile").addEventListener("change",e=>{
+      const f=e.target.files[0]; if(!f) return;
+      if(f.type.startsWith("video/")){
+        if(f.size>3*1024*1024){ toast("Video 3MB se bari hai — video ka link lagao"); e.target.value=""; return; }
+        const r=new FileReader(); r.onload=()=>{ pendingMedia=r.result; $("fType").value="video"; toggleMediaFields();
+          $("mediaNote").textContent="Video select ho gayi ✓ Save dabao."; }; r.readAsDataURL(f);
+      } else if(f.type.startsWith("image/")){
+        const img=new Image(); const url=URL.createObjectURL(f);
+        img.onload=()=>{ const scale=Math.min(1,900/img.width);
+          const c=document.createElement("canvas"); c.width=Math.round(img.width*scale); c.height=Math.round(img.height*scale);
+          c.getContext("2d").drawImage(img,0,0,c.width,c.height);
+          pendingMedia=c.toDataURL("image/jpeg",0.82); URL.revokeObjectURL(url);
+          $("fType").value="photo"; toggleMediaFields();
+          $("mediaNote").textContent="Photo select ho gayi ✓ Save dabao."; };
+        img.src=url;
+      }
+    });
+  },0);
+  function openForm(id){
+    editingId = id || null;
+    const p = id ? links.find(x=>x.id===id) : null;
+    $("formTitle").textContent = p ? "Edit Link" : "Add Link";
+    $("fIcon").value=p?.icon||""; $("fTitle").value=p?.title||"";
+    $("fDesc").value=p?.desc||""; $("fLink").value=p?.link||"";
+    $("fAgo").value=p?.ago||"now"; $("fGrad").value=p?.grad||"g-gold";
+    $("fType").value=p?.type||"link";
+    $("fMedia").value=(p?.media && !p.media.startsWith("data:")) ? p.media : "";
+    pendingMedia = (p?.media && p.media.startsWith("data:")) ? p.media : "";
+    $("mediaNote").textContent = pendingMedia ? "Uploaded photo/video pehle se saved hai — naya upload karne se badal jayega." : "";
+    $("fFile").value=""; toggleMediaFields();
+    $("modal").classList.add("open");
+  }
+  function closeForm(){ $("modal").classList.remove("open"); editingId=null; }
+  $("editToggle").onclick=()=>{ document.body.classList.toggle("editing");
+    $("editToggle").classList.toggle("on", document.body.classList.contains("editing"));
+    toast(document.body.classList.contains("editing") ? "Edit mode ON — cards par Edit/Delete hai" : "Edit mode OFF"); };
+  $("addBtn").onclick=()=>openForm(null);
+  $("cancelBtn").onclick=closeForm;
+  $("modal").addEventListener("click",e=>{ if(e.target.id==="modal") closeForm(); });
+  $("saveBtn").onclick=()=>{
+    const title=$("fTitle").value.trim(); let link=$("fLink").value.trim();
+    const type=$("fType").value;
+    let media = type==="link" ? "" : ($("fMedia").value.trim() || pendingMedia);
+    if(media && !/^(https?:|data:)/i.test(media)) media="https://"+media;
+    if(!title){ toast("Title zaroori hai"); return; }
+    if(type==="link" && !link){ toast("Link zaroori hai"); return; }
+    if(type!=="link" && !media){ toast("Photo/Video ka link do ya upload karo"); return; }
+    if(link && !/^(https?:|mailto:)/i.test(link)) link="https://"+link;
+    const data={icon:$("fIcon").value.trim()||"🔗",title,desc:$("fDesc").value.trim(),link,type,media,
+      ago:$("fAgo").value.trim()||"now",grad:$("fGrad").value};
+    if(editingId){ links=links.map(p=>p.id===editingId?{...p,...data}:p); toast("Updated ✓"); }
+    else { links.push({id:"l"+Date.now(),...data}); toast("Link added ✓"); }
+    saveLinks(); closeForm(); renderCards();
+  };
+  $("resetBtn").onclick=()=>{ if(confirm("Original links wapas laaun? Tumhari edits is device se khatam ho jayen gi.")){
+    links=structuredClone(SEED); saveLinks(); renderCards(); toast("Reset done ✓"); }};
+  $("exportBtn").onclick=()=>{ const blob=new Blob([JSON.stringify(links,null,2)],{type:"application/json"});
+    const a=document.createElement("a"); a.href=URL.createObjectURL(blob);
+    a.download="elite-watch-hub-links-backup.json"; a.click(); URL.revokeObjectURL(a.href); };
+  $("importBtn").onclick=()=>$("importFile").click();
+  $("importFile").addEventListener("change",e=>{ const f=e.target.files[0]; if(!f) return;
+    f.text().then(t=>{ const d=JSON.parse(t);
+      if(!Array.isArray(d)||!d.every(p=>p.title&&p.link)) throw new Error("bad");
+      links=d; saveLinks(); renderCards(); toast("Backup imported ✓");
+    }).catch(()=>toast("Ye sahi backup file nahi hai")); e.target.value=""; });
+
   /* Movable cards — ungli/mouse se side par kheecho, chorne par spring se wapis (iOS 26 style) */
-  document.querySelectorAll('.notifs a.notif').forEach(function(card){
+  function attachDrag(){ document.querySelectorAll('#cards .notif').forEach(function(card){
     let sx = 0, dragging = false, moved = false;
     card.addEventListener('pointerdown', function(e){
       sx = e.clientX; dragging = true; moved = false;
@@ -368,7 +597,8 @@
     card.addEventListener('pointerup', endDrag);
     card.addEventListener('pointercancel', endDrag);
     card.addEventListener('click', function(e){ if (moved) { e.preventDefault(); moved = false; } });
-  });
+  }); }
+  renderCards();
 
   /* Parallax — mouse hilane ya phone tilt karne par ghari halki si hilti hai */
   const phoneEl = document.querySelector('.phone');
