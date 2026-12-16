@@ -1,0 +1,389 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>Elite Watch Hub — iOS Lock Screen</title>
+<style>
+  * { margin:0; padding:0; box-sizing:border-box; -webkit-tap-highlight-color:transparent; }
+  body {
+    font-family:-apple-system, BlinkMacSystemFont, "SF Pro Display", "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    background:#060607; height:100dvh; overflow:hidden;
+    display:flex; justify-content:center;
+  }
+
+  /* ===== Actual MOBILE screen size (like smartrautomation.ca): phone-width, full height ===== */
+  .phone {
+    position:relative; width:min(430px, 100vw); height:100dvh; flex:0 0 auto;
+    color:#fff; overflow:hidden;
+    padding:12px 14px 14px;
+    display:flex; flex-direction:column;
+    background:
+      radial-gradient(55% 30% at 18% 30%, rgba(255,110,180,.40), transparent 65%),
+      radial-gradient(60% 34% at 82% 40%, rgba(70,220,255,.35), transparent 65%),
+      radial-gradient(90% 42% at 108% 88%, rgba(255,166,0,.85), rgba(255,120,40,.35) 45%, transparent 70%),
+      radial-gradient(75% 38% at 95% 62%, rgba(255,205,60,.55), transparent 65%),
+      radial-gradient(120% 55% at -20% -5%, rgba(64,160,255,.75), transparent 60%),
+      radial-gradient(110% 60% at 115% 18%, rgba(30,200,160,.55), transparent 60%),
+      radial-gradient(100% 70% at 50% 55%, rgba(20,110,90,.5), transparent 70%),
+      linear-gradient(170deg, #2b6cb8 0%, #17557f 30%, #0d4d4a 58%, #123a63 100%);
+  }
+
+  /* ===== Liquid Glass (iOS 26 style) ===== */
+  .island {
+    position:absolute; top:11px; left:50%; transform:translateX(-50%);
+    width:112px; height:30px; border-radius:20px; background:#000;
+    box-shadow:0 2px 10px rgba(0,0,0,.45), inset 0 0 0 .5px rgba(255,255,255,.08);
+    z-index:5;
+  }
+  .brandline {
+    width:fit-content; margin:10px auto 0; padding:7px 16px;
+    background:rgba(255,255,255,.14);
+    backdrop-filter:blur(18px) saturate(180%); -webkit-backdrop-filter:blur(18px) saturate(180%);
+    border-radius:999px;
+    border:1px solid rgba(255,255,255,.28);
+    box-shadow: inset 0 1px 0 rgba(255,255,255,.45), inset 0 -8px 14px rgba(255,255,255,.06), 0 8px 20px rgba(0,0,0,.25);
+  }
+
+  /* ===== Status bar (right side icons, like lock screen) ===== */
+  .statusbar { display:flex; justify-content:flex-end; align-items:center; gap:6px; padding:4px 8px 0; font-size:12.5px; font-weight:600; }
+  .battery { width:25px; height:12px; border:1.5px solid rgba(255,255,255,.65); border-radius:4px; position:relative; }
+  .battery::before { content:""; position:absolute; inset:1.5px; right:25%; background:#fff; border-radius:2px; }
+  .battery::after { content:""; position:absolute; right:-5px; top:3px; width:2.5px; height:5px; background:rgba(255,255,255,.65); border-radius:0 2px 2px 0; }
+
+  /* ===== Lock + date + big time ===== */
+  .lock { text-align:center; font-size:20px; margin-top:16px; filter:drop-shadow(0 1px 3px rgba(0,0,0,.35)); }
+  .date { text-align:center; font-size:21px; font-weight:600; margin-top:10px; text-shadow:0 1px 6px rgba(0,0,0,.3); }
+  .time {
+    text-align:center; font-size:clamp(56px, 24.5vw, 96px); font-weight:800; line-height:1.04; letter-spacing:-.5px;
+    white-space:nowrap;
+    font-variant-numeric:tabular-nums; text-shadow:0 2px 14px rgba(0,0,0,.28);
+  }
+  .brandline { text-align:center; font-size:13px; font-weight:600; letter-spacing:2.5px; opacity:.95; margin-top:2px; text-shadow:0 1px 5px rgba(0,0,0,.4); }
+  .brandline b { color:#ffe08a; }
+
+  /* ===== Scroll area — ghari wala hissa bhi tiles ke saath upar move hota hai ===== */
+  .scrollarea {
+    flex:1 1 auto; min-height:0;
+    overflow-y:auto; overflow-x:hidden;
+    -webkit-overflow-scrolling:touch;
+    overscroll-behavior:contain;
+    scrollbar-width:none; -ms-overflow-style:none;
+    display:flex; flex-direction:column;
+  }
+  .scrollarea::-webkit-scrollbar { display:none; width:0; height:0; }
+
+  /* ===== Notifications list ===== */
+  .notifs {
+    margin-top:18px; display:flex; flex-direction:column; gap:9px;
+    flex:0 0 auto;
+    padding:2px 2px 10px;
+  }
+  a.notif {
+    position:relative;
+    text-decoration:none; color:#fff;
+    background:linear-gradient(135deg, rgba(255,255,255,.22), rgba(255,255,255,.08) 55%, rgba(255,255,255,.13));
+    backdrop-filter:blur(22px) saturate(180%); -webkit-backdrop-filter:blur(22px) saturate(180%);
+    border:1px solid rgba(255,255,255,.30);
+    border-radius:28px; padding:12px 14px;
+    display:flex; gap:11px; align-items:flex-start;
+    box-shadow:
+      inset 0 1px 0 rgba(255,255,255,.50),
+      inset 0 -1px 0 rgba(255,255,255,.10),
+      inset 1px 0 0 rgba(255,255,255,.12),
+      0 10px 28px rgba(0,0,0,.28);
+    transition:transform .12s cubic-bezier(.34,1.56,.64,1), filter .12s ease;
+  }
+  a.notif::before {
+    content:""; position:absolute; inset:0; border-radius:inherit; pointer-events:none;
+    background:linear-gradient(115deg, rgba(255,255,255,.28) 0%, rgba(255,255,255,0) 42%);
+  }
+  a.notif:active { transform:scale(.96); filter:brightness(1.25) saturate(1.2); }
+  .icon {
+    position:relative; overflow:hidden;
+    flex:0 0 40px; width:40px; height:40px; border-radius:11px;
+    display:flex; align-items:center; justify-content:center; font-size:20px;
+    border:1px solid rgba(255,255,255,.35);
+    box-shadow:inset 0 1px 0 rgba(255,255,255,.55), inset 0 -6px 10px rgba(255,255,255,.12), 0 4px 10px rgba(0,0,0,.25);
+  }
+  .icon::after {
+    content:""; position:absolute; inset:0;
+    background:linear-gradient(160deg, rgba(255,255,255,.38), rgba(255,255,255,0) 48%);
+  }
+  .body { flex:1; min-width:0; }
+  .body .t { font-size:14.5px; font-weight:700; line-height:1.25; }
+  .body .d { font-size:13.5px; line-height:1.32; opacity:.96; margin-top:1px; }
+  .ago { font-size:12.5px; opacity:.62; white-space:nowrap; padding-top:1px; }
+
+  .g-gold{background:linear-gradient(160deg,#f6d365,#b8860b)} .g-rose{background:linear-gradient(160deg,#fda4af,#e11d48)}
+  .g-violet{background:linear-gradient(160deg,#c4b5fd,#7c3aed)} .g-blue{background:linear-gradient(160deg,#7dd3fc,#0369a1)}
+  .g-teal{background:linear-gradient(160deg,#5eead4,#0f766e)} .g-slate{background:linear-gradient(160deg,#cbd5e1,#475569)}
+  .g-orange{background:linear-gradient(160deg,#fdba74,#c2410c)} .g-sky{background:linear-gradient(160deg,#a5f3fc,#0284c7)}
+  .g-indigo{background:linear-gradient(160deg,#a5b4fc,#4338ca)} .g-amber{background:linear-gradient(160deg,#fde68a,#b45309)}
+  .g-green{background:linear-gradient(160deg,#86efac,#15803d)} .g-pink{background:linear-gradient(160deg,#f9a8d4,#be185d)}
+  .g-mail{background:linear-gradient(160deg,#60a5fa,#1d4ed8)} .g-insta{background:linear-gradient(160deg,#feda75,#fa7e1e 35%,#d62976 65%,#962fbf)}
+
+  /* ===== Bio header card — alag design, link cards se mukhtalif ===== */
+  a.bio-card { flex-direction:column; align-items:center; text-align:center; padding:18px 16px 15px; }
+  .avatar {
+    width:64px; height:64px; border-radius:50%; flex:0 0 64px;
+    background:linear-gradient(150deg,#feda75,#fa7e1e 35%,#d62976 65%,#962fbf);
+    display:flex; align-items:center; justify-content:center;
+    font-size:24px; font-weight:800; letter-spacing:.5px; color:#fff;
+    border:2px solid rgba(255,255,255,.55);
+    box-shadow: inset 0 2px 3px rgba(255,255,255,.6), inset 0 -8px 14px rgba(0,0,0,.18), 0 10px 22px rgba(0,0,0,.35);
+  }
+  .bio-name { font-size:19px; font-weight:800; margin-top:9px; }
+  .bio-handle { font-size:13px; opacity:.85; margin-top:1px; }
+  .bio-text { font-size:13.5px; line-height:1.55; opacity:.97; margin-top:7px; }
+  .bio-pills { display:flex; gap:8px; margin-top:11px; flex-wrap:wrap; justify-content:center; }
+  .bio-pills span {
+    font-size:12px; font-weight:600; padding:6px 12px; border-radius:999px;
+    background:rgba(255,255,255,.16); border:1px solid rgba(255,255,255,.30);
+    box-shadow: inset 0 1px 0 rgba(255,255,255,.4);
+  }
+
+  /* ===== Motion — animated wallpaper, spring entrances, glass sheen, movable cards ===== */
+  .blob { position:absolute; border-radius:50%; filter:blur(46px); z-index:0; pointer-events:none; opacity:.75; }
+  .blob.b1 { width:270px; height:270px; background:#3aa0ff; top:-70px; left:-80px; animation:drift1 13s ease-in-out infinite alternate; }
+  .blob.b2 { width:300px; height:300px; background:#ff9a3c; bottom:-90px; right:-90px; animation:drift2 16s ease-in-out infinite alternate; }
+  .blob.b3 { width:200px; height:200px; background:#37e0b0; top:44%; left:56%; animation:drift1 19s ease-in-out infinite alternate-reverse; }
+  @keyframes drift1 { from { transform:translate(0,0) scale(1); } to { transform:translate(52px,38px) scale(1.14); } }
+  @keyframes drift2 { from { transform:translate(0,0) scale(1.08); } to { transform:translate(-46px,-34px) scale(.96); } }
+  .phone > *:not(.blob) { position:relative; z-index:1; }
+  .phone > .island { position:absolute; z-index:5; }
+  .time { transform:translate(calc(var(--px,0)*6px), calc(var(--py,0)*4px)); transition:transform .25s ease-out; }
+
+  .notifs a.notif { flex:0 0 auto; animation:rise .75s cubic-bezier(.22,1.35,.36,1) backwards; touch-action:pan-y; overflow:hidden; }
+  .notifs a.notif:nth-child(2){animation-delay:.12s} .notifs a.notif:nth-child(3){animation-delay:.19s}
+  .notifs a.notif:nth-child(4){animation-delay:.26s} .notifs a.notif:nth-child(5){animation-delay:.33s}
+  .notifs a.notif:nth-child(6){animation-delay:.40s} .notifs a.notif:nth-child(7){animation-delay:.47s}
+  .notifs a.notif:nth-child(8){animation-delay:.54s} .notifs a.notif:nth-child(9){animation-delay:.61s}
+  .notifs a.notif:nth-child(10){animation-delay:.68s} .notifs a.notif:nth-child(11){animation-delay:.75s}
+  .notifs a.notif:nth-child(12){animation-delay:.82s} .notifs a.notif:nth-child(13){animation-delay:.89s}
+  .notifs a.notif:nth-child(14){animation-delay:.96s} .notifs a.notif:nth-child(15){animation-delay:1.03s}
+  @keyframes rise { from { opacity:0; transform:translateY(46px) scale(.94); } to { opacity:1; transform:translateY(0) scale(1); } }
+
+  a.notif::after {
+    content:""; position:absolute; top:0; bottom:0; left:0; width:55%; pointer-events:none;
+    background:linear-gradient(100deg, transparent, rgba(255,255,255,.20), transparent);
+    transform:translateX(-140%) skewX(-12deg);
+    animation:sheen 5.5s ease-in-out infinite;
+  }
+  .notifs a.notif:nth-child(3n)::after { animation-delay:1.3s; }
+  .notifs a.notif:nth-child(4n)::after { animation-delay:2.6s; }
+  @keyframes sheen { 0%,55% { transform:translateX(-140%) skewX(-12deg); } 85%,100% { transform:translateX(260%) skewX(-12deg); } }
+
+  a.notif.dragging { transition:none !important; z-index:3; }
+  .homebar { animation:pulse 2.2s ease-in-out infinite; }
+  @keyframes pulse { 0%,100% { opacity:.85; transform:scaleX(1); } 50% { opacity:1; transform:scaleX(1.12); } }
+
+  /* ===== Bottom flashlight / camera + home bar ===== */
+  .bottom { padding-top:12px; flex:0 0 auto; }
+  .lockrow { display:flex; justify-content:space-between; padding:0 26px; }
+  .roundbtn {
+    width:50px; height:50px; border-radius:50%;
+    background:linear-gradient(150deg, rgba(255,255,255,.28), rgba(255,255,255,.10));
+    backdrop-filter:blur(18px) saturate(180%); -webkit-backdrop-filter:blur(18px) saturate(180%);
+    border:1px solid rgba(255,255,255,.35);
+    box-shadow: inset 0 1px 0 rgba(255,255,255,.5), inset 0 -6px 12px rgba(255,255,255,.07), 0 8px 20px rgba(0,0,0,.30);
+    display:flex; align-items:center; justify-content:center; font-size:21px; text-decoration:none;
+    transition:transform .12s cubic-bezier(.34,1.56,.64,1), filter .12s ease;
+  }
+  .roundbtn:active { transform:scale(.9); filter:brightness(1.3); }
+  .homebar { width:140px; height:5px; border-radius:3px; background:rgba(255,255,255,.85); margin:16px auto 3px; box-shadow:0 1px 6px rgba(255,255,255,.35), 0 2px 8px rgba(0,0,0,.25); backdrop-filter:blur(6px); }
+  .foot { text-align:center; font-size:11px; opacity:.65; margin-top:5px; }
+  .foot a { color:#fff; }
+</style>
+</head>
+<body>
+<div class="phone">
+  <div class="island"></div>
+  <div class="blob b1"></div><div class="blob b2"></div><div class="blob b3"></div>
+
+  <div class="statusbar"><span>📶</span><span>📡</span><span class="battery"></span></div>
+
+  <div class="scrollarea">
+  <div class="lock">🔒</div>
+  <div class="date" id="date">Today</div>
+  <div class="time" id="time">--:--</div>
+  <div class="brandline">ELITE <b>WATCH HUB</b> · GENEVA</div>
+
+  <div class="notifs">
+
+    <a class="notif bio-card" href="https://instagram.com/elitewatchhubgeneva" target="_blank" rel="noopener">
+      <div class="avatar">EW</div>
+      <div class="bio-name">Elite Watch Hub</div>
+      <div class="bio-handle">@elitewatchhubgeneva · 📍 Geneva, 🇨🇭</div>
+      <div class="bio-text">Shop Premium Luxury Items ✨<br>💎 100% Premium Quality Assured<br>PayPal &amp; Bank Transfer Accepted</div>
+      <div class="bio-pills"><span>📩 DM to Order</span><span>✈️ Worldwide Shipping</span></div>
+    </a>
+
+    <a class="notif" href="https://instagram.com/elitewatchhubgeneva" target="_blank" rel="noopener">
+      <div class="icon g-insta">📸</div>
+      <div class="body"><div class="t">My Instagram</div>
+      <div class="d">Follow @elitewatchhubgeneva for daily drops 📸</div></div>
+      <div class="ago">now</div>
+    </a>
+
+    <a class="notif" href="mailto:asifali140721@gmail.com">
+      <div class="icon g-mail">✉️</div>
+      <div class="body"><div class="t">My Email</div>
+      <div class="d">Questions about an order? Email us anytime ✉️</div></div>
+      <div class="ago">1m ago</div>
+    </a>
+
+    <a class="notif" href="https://drive.google.com/drive/folders/1JKQzSWC-NH_BrFm5Xt3pO4LY-wbAei_u" target="_blank" rel="noopener">
+      <div class="icon g-pink">👗</div>
+      <div class="body"><div class="t">Shirts and Dresses</div>
+      <div class="d">New season shirts &amp; dresses are live 👗</div></div>
+      <div class="ago">4m ago</div>
+    </a>
+
+    <a class="notif" href="https://drive.google.com/drive/folders/1lPAThtnRyZc3JLrfaMcGaSbUCeFBf3Ke" target="_blank" rel="noopener">
+      <div class="icon g-green">☕</div>
+      <div class="body"><div class="t">Mugs and Tray's</div>
+      <div class="d">Something for your home — mugs &amp; trays ☕</div></div>
+      <div class="ago">8m ago</div>
+    </a>
+
+    <a class="notif" href="https://drive.google.com/drive/folders/1LldbKQeSu6HFeA9gSGDRaCPXmSl-jBAn" target="_blank" rel="noopener">
+      <div class="icon g-amber">🎩</div>
+      <div class="body"><div class="t">Hats</div>
+      <div class="d">Finish the look — hats &amp; caps 🎩</div></div>
+      <div class="ago">13m ago</div>
+    </a>
+
+    <a class="notif" href="https://drive.google.com/drive/folders/1YOtO-o7aXxQE8P96XA_gKjEQRBm3PABv" target="_blank" rel="noopener">
+      <div class="icon g-indigo">🧥</div>
+      <div class="body"><div class="t">Winter Apparel</div>
+      <div class="d">The winter collection just dropped 🧥</div></div>
+      <div class="ago">19m ago</div>
+    </a>
+
+    <a class="notif" href="https://drive.google.com/drive/folders/1hyB-ZG_Ib0KkiilBCacWCA5kwctqpOA_" target="_blank" rel="noopener">
+      <div class="icon g-sky">🕶️</div>
+      <div class="body"><div class="t">Glasses</div>
+      <div class="d">Designer sunglasses &amp; frames are in 🕶️</div></div>
+      <div class="ago">24m ago</div>
+    </a>
+
+    <a class="notif" href="https://drive.google.com/drive/folders/1S_UdyNgoMrUpUKhF_nbdWUfsH-bIdrQ7" target="_blank" rel="noopener">
+      <div class="icon g-orange">👛</div>
+      <div class="body"><div class="t">Wallets</div>
+      <div class="d">Premium wallets — new stock added 👛</div></div>
+      <div class="ago">31m ago</div>
+    </a>
+
+    <a class="notif" href="https://drive.google.com/drive/folders/1-kWeZ5DpUgdWx7yNB6KgLIinr4Fw7z8_" target="_blank" rel="noopener">
+      <div class="icon g-slate">⌚</div>
+      <div class="body"><div class="t">Watches</div>
+      <div class="d">Luxury timepieces, sourced on demand ⌚</div></div>
+      <div class="ago">37m ago</div>
+    </a>
+
+    <a class="notif" href="https://drive.google.com/drive/folders/1oizMpR1k05PFlfWpS5Io7niStLqehXU4" target="_blank" rel="noopener">
+      <div class="icon g-teal">👔</div>
+      <div class="body"><div class="t">Belts</div>
+      <div class="d">Classic premium belts — complete the look</div></div>
+      <div class="ago">43m ago</div>
+    </a>
+
+    <a class="notif" href="https://drive.google.com/drive/folders/1E-uccl_wWSE3J_BNezDp1xlCtfR-Jf7p" target="_blank" rel="noopener">
+      <div class="icon g-blue">💎</div>
+      <div class="body"><div class="t">Jewelry</div>
+      <div class="d">Shine bright — new jewelry pieces added 💎</div></div>
+      <div class="ago">49m ago</div>
+    </a>
+
+    <a class="notif" href="https://drive.google.com/drive/folders/1zR_ojkhXILJJz9YpwDjwxZPIqg04126r" target="_blank" rel="noopener">
+      <div class="icon g-violet">👠</div>
+      <div class="body"><div class="t">Shoes</div>
+      <div class="d">Fresh arrivals in premium shoes just landed 👠</div></div>
+      <div class="ago">56m ago</div>
+    </a>
+
+    <a class="notif" href="https://drive.google.com/drive/folders/1NnWcdSc6J5e95rcOJ3v1-Ns2x_1XjILE" target="_blank" rel="noopener">
+      <div class="icon g-rose">👜</div>
+      <div class="body"><div class="t">Bags</div>
+      <div class="d">The new luxury bags collection is here — tap to browse 👜</div></div>
+      <div class="ago">1h ago</div>
+    </a>
+
+    <a class="notif" href="https://drive.google.com/drive/folders/1YR3xyGnctAQXPdBLL9J8-ykugzLJWJJ8" target="_blank" rel="noopener">
+      <div class="icon g-gold">⭐</div>
+      <div class="body"><div class="t">Customer Reviews</div>
+      <div class="d">See what our customers say about their orders ⭐</div></div>
+      <div class="ago">1h ago</div>
+    </a>
+
+  </div>
+  </div>
+
+  <div class="bottom">
+    <div class="lockrow">
+      <a class="roundbtn" href="#" title="Flashlight">🔦</a>
+      <a class="roundbtn" href="https://instagram.com/elitewatchhubgeneva" target="_blank" rel="noopener" title="Instagram">📷</a>
+    </div>
+    <div class="homebar"></div>
+    <div class="foot">Replica of <a href="https://linktr.ee/elitewatchhubgeneva" target="_blank" rel="noopener">linktr.ee/elitewatchhubgeneva</a></div>
+  </div>
+
+</div>
+
+<script>
+  function tick(){
+    const now = new Date();
+    const days = ["Sunday","Monday","Tuesday","Wednesday","Thursday","Friday","Saturday"];
+    const months = ["January","February","March","April","May","June","July","August","September","October","November","December"];
+    document.getElementById('date').textContent = days[now.getDay()] + ", " + months[now.getMonth()] + " " + now.getDate();
+    let h = now.getHours() % 12; if (h === 0) h = 12;
+    const hh = String(h).padStart(2,'0');           // 09:41 style, like the reference
+    const mm = String(now.getMinutes()).padStart(2,'0');
+    document.getElementById('time').textContent = hh + ":" + mm;
+  }
+  tick(); setInterval(tick, 1000);
+
+  /* Movable cards — ungli/mouse se side par kheecho, chorne par spring se wapis (iOS 26 style) */
+  document.querySelectorAll('.notifs a.notif').forEach(function(card){
+    let sx = 0, dragging = false, moved = false;
+    card.addEventListener('pointerdown', function(e){
+      sx = e.clientX; dragging = true; moved = false;
+      try { card.setPointerCapture(e.pointerId); } catch(_){}
+    });
+    card.addEventListener('pointermove', function(e){
+      if (!dragging) return;
+      const dx = e.clientX - sx;
+      if (Math.abs(dx) > 6) {
+        moved = true; card.classList.add('dragging');
+        card.style.transform = 'translateX(' + (dx * 0.55) + 'px) rotate(' + (dx * 0.02) + 'deg)';
+      }
+    });
+    function endDrag(){
+      if (!dragging) return; dragging = false;
+      card.classList.remove('dragging');
+      card.style.transition = 'transform .45s cubic-bezier(.22,1.4,.36,1)';
+      card.style.transform = '';
+      setTimeout(function(){ card.style.transition = ''; }, 480);
+    }
+    card.addEventListener('pointerup', endDrag);
+    card.addEventListener('pointercancel', endDrag);
+    card.addEventListener('click', function(e){ if (moved) { e.preventDefault(); moved = false; } });
+  });
+
+  /* Parallax — mouse hilane ya phone tilt karne par ghari halki si hilti hai */
+  const phoneEl = document.querySelector('.phone');
+  function setP(x, y){
+    phoneEl.style.setProperty('--px', Math.max(-1, Math.min(1, x)).toFixed(2));
+    phoneEl.style.setProperty('--py', Math.max(-1, Math.min(1, y)).toFixed(2));
+  }
+  window.addEventListener('pointermove', function(e){
+    setP((e.clientX / window.innerWidth - .5) * 2, (e.clientY / window.innerHeight - .5) * 2);
+  });
+  window.addEventListener('deviceorientation', function(e){
+    if (e.gamma == null) return;
+    setP(e.gamma / 25, (e.beta - 45) / 25);
+  });
+</script>
+</body>
+</html>
